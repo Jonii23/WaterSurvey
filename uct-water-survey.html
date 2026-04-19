@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UCT Student Water Access Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #003B5C;
+    --navy2:   #005080;
+    --gold:    #D4A017;
+    --gold2:   #F0BC2E;
+    --teal:    #0097A7;
+    --teal2:   #00BCD4;
+    --white:   #FFFFFF;
+    --offwhite:#F4F8FA;
+    --muted:   #6B8299;
+    --border:  #D0DDE8;
+    --text:    #0A1F2E;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 26px 32px 22px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 760px; margin: 0 auto;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .logo-badge {
+    background: var(--teal2);
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 12px;
+    padding: 6px 12px; border-radius: 4px;
+    letter-spacing: 1.5px; white-space: nowrap;
+  }
+  .header-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 16px;
+    color: var(--white); line-height: 1.2;
+  }
+  .header-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { background: var(--navy); padding: 0 32px 18px; }
+  .progress-inner { max-width: 760px; margin: 0 auto; }
+  .progress-labels { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .progress-label {
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    font-weight: 500; letter-spacing: 0.4px;
+  }
+  .progress-label.active { color: var(--teal2); }
+  .progress-label.done   { color: rgba(255,255,255,0.65); }
+  .progress-bar-bg {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--teal2);
+    border-radius: 99px;
+    transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── MAIN ── */
+  .main { max-width: 760px; margin: 0 auto; padding: 36px 24px 80px; }
+
+  /* ── INTRO BANNER ── */
+  .intro-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #004d6e 100%);
+    border-radius: 14px; padding: 28px 32px;
+    margin-bottom: 24px; position: relative; overflow: hidden;
+  }
+  .intro-banner::before {
+    content: '💧'; position: absolute;
+    right: 28px; top: 50%; transform: translateY(-50%);
+    font-size: 64px; opacity: 0.15;
+  }
+  .intro-banner .teal-tag {
+    display: inline-block;
+    background: var(--teal2); color: var(--navy);
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px;
+    letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .intro-banner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px; color: white; margin-bottom: 8px;
+  }
+  .intro-banner p {
+    font-size: 13.5px; color: rgba(255,255,255,0.65);
+    line-height: 1.6; max-width: 500px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,59,92,0.06);
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    display: none;
+    animation: slideIn .35s ease;
+  }
+  .section-card.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,151,167,0.08);
+    color: var(--teal); font-size: 11px;
+    font-weight: 600; letter-spacing: 1.2px;
+    padding: 5px 12px; border-radius: 99px;
+    margin-bottom: 14px; text-transform: uppercase;
+  }
+  .section-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal2); }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 21px;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.6; margin-bottom: 28px;
+  }
+
+  /* ── FORM ELEMENTS ── */
+  .field { margin-bottom: 22px; }
+  .field:last-child { margin-bottom: 0; }
+
+  label.field-label {
+    display: block; font-size: 13.5px; font-weight: 500;
+    color: var(--text); margin-bottom: 8px; line-height: 1.4;
+  }
+  label.field-label .hint {
+    display: block; font-size: 12px;
+    color: var(--muted); font-weight: 400; margin-top: 2px;
+  }
+  label.field-label .required { color: var(--teal); margin-left: 3px; }
+
+  select, input[type="text"], textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text);
+    background: var(--white);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none; appearance: none;
+  }
+  select:focus, input:focus, textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,151,167,0.1);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23003B5C' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px; cursor: pointer;
+  }
+  textarea { resize: vertical; min-height: 85px; line-height: 1.6; }
+
+  /* ── OPTIONS ── */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .options-grid.single-col { grid-template-columns: 1fr; }
+
+  .option-item { position: relative; }
+  .option-item input[type="radio"],
+  .option-item input[type="checkbox"] {
+    position: absolute; opacity: 0; width: 0; height: 0;
+  }
+  .option-label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px; cursor: pointer;
+    font-size: 13.5px; color: var(--text);
+    transition: all .18s; background: var(--white);
+    user-select: none;
+  }
+  .option-label:hover { border-color: var(--teal); background: rgba(0,151,167,0.03); }
+  .option-item input:checked + .option-label {
+    border-color: var(--teal);
+    background: rgba(0,151,167,0.07);
+    color: var(--navy); font-weight: 500;
+  }
+  .option-check {
+    width: 18px; height: 18px; min-width: 18px;
+    border: 2px solid var(--border); border-radius: 50%;
+    transition: all .18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-item input[type="checkbox"] + .option-label .option-check { border-radius: 5px; }
+  .option-item input:checked + .option-label .option-check {
+    background: var(--teal); border-color: var(--teal);
+  }
+  .option-item input:checked + .option-label .option-check::after {
+    content: ''; width: 6px; height: 6px;
+    background: white; border-radius: 50%;
+  }
+  .option-item input[type="checkbox"]:checked + .option-label .option-check::after {
+    content: '✓'; color: white; font-size: 11px;
+    border-radius: 0; width: auto; height: auto; background: none;
+  }
+
+  /* ── SCALE ── */
+  .scale-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .scale-end-labels { display: flex; justify-content: space-between; }
+  .scale-label-low, .scale-label-high { font-size: 12px; color: var(--muted); }
+  .scale-buttons {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px; width: 100%;
+  }
+  .scale-btn {
+    width: 100%; aspect-ratio: 1; min-width: 0;
+    border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--white); cursor: pointer;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    transition: all .18s; font-family: 'DM Sans', sans-serif; padding: 0;
+  }
+  .scale-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .scale-btn.selected { background: var(--teal); border-color: var(--teal); color: white; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* ── NAV ── */
+  .nav-buttons {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-top: 32px; gap: 12px;
+  }
+  .btn {
+    padding: 13px 28px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none;
+    transition: all .2s;
+  }
+  .btn-primary {
+    background: var(--navy); color: white;
+    box-shadow: 0 4px 14px rgba(0,59,92,0.22);
+  }
+  .btn-primary:hover {
+    background: var(--navy2);
+    box-shadow: 0 6px 20px rgba(0,59,92,0.32);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: transparent; color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+  .step-counter { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .step-counter span { color: var(--navy); font-weight: 700; }
+
+  /* ── THANK YOU ── */
+  .thankyou { display: none; text-align: center; padding: 60px 32px; }
+  .thankyou.active { display: block; animation: slideIn .4s ease; }
+  .thankyou-icon {
+    width: 80px; height: 80px; background: var(--teal);
+    border-radius: 50%; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+  .thankyou h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px; color: var(--navy); margin-bottom: 12px;
+  }
+  .thankyou p { font-size: 14px; color: var(--muted); max-width: 420px; margin: 0 auto; line-height: 1.7; }
+  .teal-line { width: 50px; height: 3px; background: var(--teal2); margin: 18px auto; }
+
+  @media (max-width: 600px) {
+    .section-card { padding: 24px 20px; }
+    .main { padding: 24px 16px 60px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .progress-labels { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-badge">💧 WATER ACCESS</div>
+    <div>
+      <div class="header-title">Student Water Quality Survey</div>
+      <div class="header-sub">University of Cape Town · Student Welfare Research</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-labels">
+      <span class="progress-label active" data-step="0">Profile</span>
+      <span class="progress-label" data-step="1">Water Access</span>
+      <span class="progress-label" data-step="2">Health & Habits</span>
+      <span class="progress-label" data-step="3">Willingness</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INTRO BANNER -->
+  <div class="intro-banner" id="introBanner">
+    <div class="teal-tag">STUDENT WELFARE · 3 MINUTES</div>
+    <h2>Help us understand water access in UCT residences.</h2>
+    <p>This survey is part of a student welfare research project looking at basic living conditions on campus. Your responses are anonymous and will inform improvements to residence facilities.</p>
+  </div>
+
+  <!-- SECTION 0: Profile -->
+  <div class="section-card active" id="section-0">
+    <div class="section-tag"><span class="dot"></span> SECTION 1 OF 4</div>
+    <div class="section-title">Your Profile</div>
+    <div class="section-desc">Quick background so we can understand which residences and student groups are most affected.</div>
+
+    <div class="two-col">
+      <div class="field">
+        <label class="field-label">Faculty</label>
+        <select>
+          <option value="">Select faculty</option>
+          <option>Commerce</option>
+          <option>Engineering &amp; Built Environment</option>
+          <option>Health Sciences</option>
+          <option>Humanities</option>
+          <option>Law</option>
+          <option>Science</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Year of study</label>
+        <select>
+          <option value="">Select year</option>
+          <option>1st year</option>
+          <option>2nd year</option>
+          <option>3rd year</option>
+          <option>4th year</option>
+          <option>5th year+</option>
+          <option>Postgraduate</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Where do you currently live?</label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="housing" id="h1" onclick="toggleResField(true)"/><label class="option-label" for="h1"><span class="option-check"></span>UCT residence (on-campus)</label></div>
+        <div class="option-item"><input type="radio" name="housing" id="h2" onclick="toggleResField(false)"/><label class="option-label" for="h2"><span class="option-check"></span>Private student accommodation (near campus)</label></div>
+        <div class="option-item"><input type="radio" name="housing" id="h3" onclick="toggleResField(false)"/><label class="option-label" for="h3"><span class="option-check"></span>At home with family (commuting)</label></div>
+        <div class="option-item"><input type="radio" name="housing" id="h4" onclick="toggleResField(false)"/><label class="option-label" for="h4"><span class="option-check"></span>Renting privately (off-campus)</label></div>
+      </div>
+    </div>
+
+    <div class="field" id="resField" style="display:none;">
+      <label class="field-label">Which residence do you stay in? <span class="hint">Type the full name of your residence</span></label>
+      <input type="text" placeholder="Type your residence name here..."/>
+    </div>
+
+    <div class="nav-buttons">
+      <span class="step-counter">Step <span>1</span> of 4</span>
+      <button class="btn btn-primary" onclick="goTo(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: Water Access -->
+  <div class="section-card" id="section-1">
+    <div class="section-tag"><span class="dot"></span> SECTION 2 OF 4</div>
+    <div class="section-title">Water Access in Your Residence</div>
+    <div class="section-desc">We want to understand what your current access to clean drinking water looks like day-to-day.</div>
+
+    <div class="field">
+      <label class="field-label">Do you drink tap water in your residence? <span class="required">*</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="tapdrink" id="td1"/><label class="option-label" for="td1"><span class="option-check"></span>Yes — I drink tap water regularly</label></div>
+        <div class="option-item"><input type="radio" name="tapdrink" id="td2"/><label class="option-label" for="td2"><span class="option-check"></span>Sometimes — but I'm not fully comfortable with it</label></div>
+        <div class="option-item"><input type="radio" name="tapdrink" id="td3"/><label class="option-label" for="td3"><span class="option-check"></span>No — I avoid drinking tap water</label></div>
+        <div class="option-item"><input type="radio" name="tapdrink" id="td4"/><label class="option-label" for="td4"><span class="option-check"></span>No — I have no reliable access to tap water</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Why do you avoid or limit tap water? <span class="hint">Select all that apply</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="checkbox" id="tw1"/><label class="option-label" for="tw1"><span class="option-check"></span>Taste or smell is unpleasant</label></div>
+        <div class="option-item"><input type="checkbox" id="tw2"/><label class="option-label" for="tw2"><span class="option-check"></span>I don't trust it is clean / safe</label></div>
+        <div class="option-item"><input type="checkbox" id="tw3"/><label class="option-label" for="tw3"><span class="option-check"></span>I've heard warnings not to drink tap water</label></div>
+        <div class="option-item"><input type="checkbox" id="tw4"/><label class="option-label" for="tw4"><span class="option-check"></span>I got sick after drinking it before</label></div>
+        <div class="option-item"><input type="checkbox" id="tw5"/><label class="option-label" for="tw5"><span class="option-check"></span>I don't avoid it — I'm fine with tap water</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What do you currently drink instead of tap water? <span class="hint">Select all that apply</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="checkbox" id="dw1"/><label class="option-label" for="dw1"><span class="option-check"></span>Bottled water (bought from a shop)</label></div>
+        <div class="option-item"><input type="checkbox" id="dw2"/><label class="option-label" for="dw2"><span class="option-check"></span>Tap water that I boil first</label></div>
+        <div class="option-item"><input type="checkbox" id="dw3"/><label class="option-label" for="dw3"><span class="option-check"></span>Filtered water (using a jug or bottle filter)</label></div>
+        <div class="option-item"><input type="checkbox" id="dw4"/><label class="option-label" for="dw4"><span class="option-check"></span>Soft drinks / juice instead of water</label></div>
+        <div class="option-item"><input type="checkbox" id="dw5"/><label class="option-label" for="dw5"><span class="option-check"></span>I just drink tap water as-is</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How much do you spend per month on drinking water (bottled or filtered)?</label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="waterspend" id="ws1"/><label class="option-label" for="ws1"><span class="option-check"></span>R0 — I drink tap water or it's provided</label></div>
+        <div class="option-item"><input type="radio" name="waterspend" id="ws2"/><label class="option-label" for="ws2"><span class="option-check"></span>R1 – R50</label></div>
+        <div class="option-item"><input type="radio" name="waterspend" id="ws3"/><label class="option-label" for="ws3"><span class="option-check"></span>R50 – R150</label></div>
+        <div class="option-item"><input type="radio" name="waterspend" id="ws4"/><label class="option-label" for="ws4"><span class="option-check"></span>R150 – R300</label></div>
+        <div class="option-item"><input type="radio" name="waterspend" id="ws5"/><label class="option-label" for="ws5"><span class="option-check"></span>More than R300</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Is clean drinking water currently easy to access in your residence or area?</label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="access" id="ac1"/><label class="option-label" for="ac1"><span class="option-check"></span>Yes — very easy</label></div>
+        <div class="option-item"><input type="radio" name="access" id="ac2"/><label class="option-label" for="ac2"><span class="option-check"></span>Somewhat — but it's inconvenient</label></div>
+        <div class="option-item"><input type="radio" name="access" id="ac3"/><label class="option-label" for="ac3"><span class="option-check"></span>No — it's difficult to access</label></div>
+        <div class="option-item"><input type="radio" name="access" id="ac4"/><label class="option-label" for="ac4"><span class="option-check"></span>I've never thought about it</label></div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goTo(0)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Health & Habits -->
+  <div class="section-card" id="section-2">
+    <div class="section-tag"><span class="dot"></span> SECTION 3 OF 4</div>
+    <div class="section-title">Health &amp; Daily Habits</div>
+    <div class="section-desc">Understanding the health impact of water quality on students' daily lives.</div>
+
+    <div class="field">
+      <label class="field-label">Have you experienced any of the following that you think may be water-related? <span class="hint">Select all that apply</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="checkbox" id="he1"/><label class="option-label" for="he1"><span class="option-check"></span>Stomach cramps or digestive issues</label></div>
+        <div class="option-item"><input type="checkbox" id="he2"/><label class="option-label" for="he2"><span class="option-check"></span>Nausea or vomiting</label></div>
+        <div class="option-item"><input type="checkbox" id="he3"/><label class="option-label" for="he3"><span class="option-check"></span>Skin irritation or rashes</label></div>
+        <div class="option-item"><input type="checkbox" id="he4"/><label class="option-label" for="he4"><span class="option-check"></span>Headaches or fatigue</label></div>
+        <div class="option-item"><input type="checkbox" id="he5"/><label class="option-label" for="he5"><span class="option-check"></span>None of the above</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How concerned are you personally about the quality of water in your residence?</label>
+      <div class="scale-wrap">
+        <div class="scale-buttons">
+          <button class="scale-btn" onclick="selectScale('concern',1,this)">1</button>
+          <button class="scale-btn" onclick="selectScale('concern',2,this)">2</button>
+          <button class="scale-btn" onclick="selectScale('concern',3,this)">3</button>
+          <button class="scale-btn" onclick="selectScale('concern',4,this)">4</button>
+          <button class="scale-btn" onclick="selectScale('concern',5,this)">5</button>
+          <button class="scale-btn" onclick="selectScale('concern',6,this)">6</button>
+          <button class="scale-btn" onclick="selectScale('concern',7,this)">7</button>
+          <button class="scale-btn" onclick="selectScale('concern',8,this)">8</button>
+          <button class="scale-btn" onclick="selectScale('concern',9,this)">9</button>
+          <button class="scale-btn" onclick="selectScale('concern',10,this)">10</button>
+        </div>
+        <div class="scale-end-labels">
+          <span class="scale-label-low">Not concerned</span>
+          <span class="scale-label-high">Very concerned</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">On a typical day, how many litres of water do you drink?</label>
+      <div class="options-grid">
+        <div class="option-item"><input type="radio" name="litres" id="lt1"/><label class="option-label" for="lt1"><span class="option-check"></span>Less than 1L</label></div>
+        <div class="option-item"><input type="radio" name="litres" id="lt2"/><label class="option-label" for="lt2"><span class="option-check"></span>1 – 2L</label></div>
+        <div class="option-item"><input type="radio" name="litres" id="lt3"/><label class="option-label" for="lt3"><span class="option-check"></span>2 – 3L</label></div>
+        <div class="option-item"><input type="radio" name="litres" id="lt4"/><label class="option-label" for="lt4"><span class="option-check"></span>More than 3L</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Do you carry a reusable water bottle to campus?</label>
+      <div class="options-grid">
+        <div class="option-item"><input type="radio" name="bottle" id="bo1"/><label class="option-label" for="bo1"><span class="option-check"></span>Yes, always</label></div>
+        <div class="option-item"><input type="radio" name="bottle" id="bo2"/><label class="option-label" for="bo2"><span class="option-check"></span>Sometimes</label></div>
+        <div class="option-item"><input type="radio" name="bottle" id="bo3"/><label class="option-label" for="bo3"><span class="option-check"></span>No</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Has poor water access ever affected your ability to study or attend class?</label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="studyimpact" id="si1"/><label class="option-label" for="si1"><span class="option-check"></span>Yes — directly affected my focus or attendance</label></div>
+        <div class="option-item"><input type="radio" name="studyimpact" id="si2"/><label class="option-label" for="si2"><span class="option-check"></span>Indirectly — it adds stress and inconvenience</label></div>
+        <div class="option-item"><input type="radio" name="studyimpact" id="si3"/><label class="option-label" for="si3"><span class="option-check"></span>No — it hasn't affected my studies</label></div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Willingness & Solutions -->
+  <div class="section-card" id="section-3">
+    <div class="section-tag"><span class="dot"></span> SECTION 4 OF 4</div>
+    <div class="section-title">Solutions &amp; Willingness</div>
+    <div class="section-desc">If clean, purified water were made accessible on campus at a low cost, how would you respond?</div>
+
+    <div class="field">
+      <label class="field-label">If a clean water refill station were installed in your residence, would you use it? <span class="required">*</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="usestation" id="us1"/><label class="option-label" for="us1"><span class="option-check"></span>Yes — I'd use it daily</label></div>
+        <div class="option-item"><input type="radio" name="usestation" id="us2"/><label class="option-label" for="us2"><span class="option-check"></span>Yes — a few times a week</label></div>
+        <div class="option-item"><input type="radio" name="usestation" id="us3"/><label class="option-label" for="us3"><span class="option-check"></span>Maybe — depends on the price</label></div>
+        <div class="option-item"><input type="radio" name="usestation" id="us4"/><label class="option-label" for="us4"><span class="option-check"></span>Unlikely — I'm fine with current options</label></div>
+        <div class="option-item"><input type="radio" name="usestation" id="us5"/><label class="option-label" for="us5"><span class="option-check"></span>No — I wouldn't use it</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How much would you be willing to pay to refill a 1 litre bottle with purified water?</label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="radio" name="price" id="pr1"/><label class="option-label" for="pr1"><span class="option-check"></span>Nothing — water should be free</label></div>
+        <div class="option-item"><input type="radio" name="price" id="pr2"/><label class="option-label" for="pr2"><span class="option-check"></span>R1 – R2 per litre</label></div>
+        <div class="option-item"><input type="radio" name="price" id="pr3"/><label class="option-label" for="pr3"><span class="option-check"></span>R2 – R4 per litre</label></div>
+        <div class="option-item"><input type="radio" name="price" id="pr4"/><label class="option-label" for="pr4"><span class="option-check"></span>R4 – R6 per litre</label></div>
+        <div class="option-item"><input type="radio" name="price" id="pr5"/><label class="option-label" for="pr5"><span class="option-check"></span>More than R6 — if it's genuinely clean</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How many litres would you refill per week at that price?</label>
+      <div class="options-grid">
+        <div class="option-item"><input type="radio" name="volume" id="vo1"/><label class="option-label" for="vo1"><span class="option-check"></span>1 – 5L</label></div>
+        <div class="option-item"><input type="radio" name="volume" id="vo2"/><label class="option-label" for="vo2"><span class="option-check"></span>5 – 10L</label></div>
+        <div class="option-item"><input type="radio" name="volume" id="vo3"/><label class="option-label" for="vo3"><span class="option-check"></span>10 – 20L</label></div>
+        <div class="option-item"><input type="radio" name="volume" id="vo4"/><label class="option-label" for="vo4"><span class="option-check"></span>More than 20L</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Where would the most convenient location for a water refill station be? <span class="hint">Select all that apply</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="checkbox" id="loc1"/><label class="option-label" for="loc1"><span class="option-check"></span>Inside my residence building (ground floor)</label></div>
+        <div class="option-item"><input type="checkbox" id="loc2"/><label class="option-label" for="loc2"><span class="option-check"></span>Near the dining hall / canteen</label></div>
+        <div class="option-item"><input type="checkbox" id="loc3"/><label class="option-label" for="loc3"><span class="option-check"></span>Near the library or study areas</option></label></div>
+        <div class="option-item"><input type="checkbox" id="loc4"/><label class="option-label" for="loc4"><span class="option-check"></span>At the sports centre / gym</label></div>
+        <div class="option-item"><input type="checkbox" id="loc5"/><label class="option-label" for="loc5"><span class="option-check"></span>Multiple locations across campus</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What would make you trust a water refill station enough to use it regularly? <span class="hint">Select all that apply</span></label>
+      <div class="options-grid single-col">
+        <div class="option-item"><input type="checkbox" id="tr1"/><label class="option-label" for="tr1"><span class="option-check"></span>A visible filter quality certificate</label></div>
+        <div class="option-item"><input type="checkbox" id="tr2"/><label class="option-label" for="tr2"><span class="option-check"></span>Regular water quality test results displayed</label></div>
+        <div class="option-item"><input type="checkbox" id="tr3"/><label class="option-label" for="tr3"><span class="option-check"></span>Endorsement from UCT health services</label></div>
+        <div class="option-item"><input type="checkbox" id="tr4"/><label class="option-label" for="tr4"><span class="option-check"></span>Recommendation from fellow students</label></div>
+        <div class="option-item"><input type="checkbox" id="tr5"/><label class="option-label" for="tr5"><span class="option-check"></span>A clean, well-maintained machine</label></div>
+        <div class="option-item"><input type="checkbox" id="tr6"/><label class="option-label" for="tr6"><span class="option-check"></span>It being cheaper than bottled water</label></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How satisfied are you with UCT's current provision of basic amenities like water in residences?</label>
+      <div class="scale-wrap">
+        <div class="scale-buttons">
+          <button class="scale-btn" onclick="selectScale('satisfy',1,this)">1</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',2,this)">2</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',3,this)">3</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',4,this)">4</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',5,this)">5</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',6,this)">6</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',7,this)">7</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',8,this)">8</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',9,this)">9</button>
+          <button class="scale-btn" onclick="selectScale('satisfy',10,this)">10</button>
+        </div>
+        <div class="scale-end-labels">
+          <span class="scale-label-low">Very dissatisfied</span>
+          <span class="scale-label-high">Very satisfied</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Any other thoughts on water access or quality at UCT? <span class="hint">Optional — be as specific as you like</span></label>
+      <textarea placeholder="Your experience, suggestions, or concerns..."></textarea>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-primary" onclick="submitSurvey()" style="background: var(--teal); box-shadow: 0 4px 14px rgba(0,151,167,0.3);">Submit Survey ✓</button>
+    </div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="thankyou" id="thankyou">
+    <div class="thankyou-icon">💧</div>
+    <h2>Thank you for your input.</h2>
+    <div class="teal-line"></div>
+    <p>Your response has been recorded and will directly inform improvements to water access in UCT residences. Results will be shared with student representatives.</p>
+    <br/>
+    <p style="font-size:13px; color: var(--muted);">This survey is part of an ongoing student welfare research project.</p>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 0;
+  const totalSteps = 4;
+
+  function toggleResField(show) {
+    document.getElementById('resField').style.display = show ? 'block' : 'none';
+  }
+
+  function goTo(step) {
+    document.getElementById('section-' + currentStep)?.classList.remove('active');
+    document.getElementById('section-' + step)?.classList.add('active');
+    if (step > 0) document.getElementById('introBanner').style.display = 'none';
+    else document.getElementById('introBanner').style.display = '';
+    currentStep = step;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    const pct = (currentStep / totalSteps) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.querySelectorAll('.progress-label').forEach((el, i) => {
+      el.classList.remove('active', 'done');
+      if (i === currentStep) el.classList.add('active');
+      else if (i < currentStep) el.classList.add('done');
+    });
+  }
+
+  // ── REPLACE THIS URL with your Google Apps Script Web App URL ──
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzhMOTb2EVGu2G8EryX0yJ-HwPId6En_3Oa9NSs12oX5CP01uKBbWfKkBs1svoS3Jg/exec';
+
+  // Track scale values
+  const scaleValues = {};
+
+  function selectScale(name, val, btn) {
+    btn.parentElement.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    scaleValues[name] = val;
+  }
+
+  // Collect all checked checkboxes by name prefix
+  function getChecked(name) {
+    return [...document.querySelectorAll(`input[id^="${name}"]:checked`)]
+      .map(el => el.nextElementSibling.textContent.trim())
+      .join(' | ');
+  }
+
+  // Get selected radio value
+  function getRadio(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.nextElementSibling.textContent.trim() : '';
+  }
+
+  // Get text input value by placeholder snippet
+  function getText(placeholder) {
+    const el = [...document.querySelectorAll('input[type="text"]')]
+      .find(i => i.placeholder.includes(placeholder));
+    return el ? el.value.trim() : '';
+  }
+
+  // Get select value
+  function getSelect(index) {
+    const selects = document.querySelectorAll('select');
+    return selects[index] ? selects[index].value : '';
+  }
+
+  function collectData() {
+    return {
+      timestamp:        new Date().toISOString(),
+      // Section 1
+      faculty:          getSelect(0),
+      year_of_study:    getSelect(1),
+      housing:          getRadio('housing'),
+      residence_name:   getText('Type your residence'),
+      // Section 2
+      tap_drinking:     getRadio('tapdrink'),
+      tap_avoidance:    getChecked('tw'),
+      alternative_water:getChecked('dw'),
+      monthly_spend:    getRadio('waterspend'),
+      water_access:     getRadio('access'),
+      // Section 3
+      health_symptoms:  getChecked('he'),
+      concern_level:    scaleValues['concern'] || '',
+      litres_per_day:   getRadio('litres'),
+      carries_bottle:   getRadio('bottle'),
+      study_impact:     getRadio('studyimpact'),
+      // Section 4
+      would_use_station:getRadio('usestation'),
+      price_per_litre:  getRadio('price'),
+      litres_per_week:  getRadio('volume'),
+      preferred_location:getChecked('loc'),
+      trust_factors:    getChecked('tr'),
+      satisfaction:     scaleValues['satisfy'] || '',
+      other_comments:   document.querySelector('textarea') ? document.querySelector('textarea').value.trim() : ''
+    };
+  }
+
+  async function submitSurvey() {
+    const submitBtn = document.querySelector('#section-3 .btn-primary');
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+
+    const data = collectData();
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (e) {
+      // no-cors means we can't read the response — that's fine, it still submits
+      console.log('Submitted (no-cors)');
+    }
+
+    // Show thank you regardless
+    document.getElementById('section-3').classList.remove('active');
+    document.getElementById('thankyou').classList.add('active');
+    document.getElementById('progressFill').style.width = '100%';
+    document.querySelectorAll('.progress-label').forEach(el => el.classList.add('done'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
