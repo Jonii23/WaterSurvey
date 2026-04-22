@@ -6,20 +6,8 @@
   <title>Student Housing Water Survey | Independent Research</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #f4f7fc;
-      font-family: 'Inter', sans-serif;
-      color: #1a2c3e;
-      line-height: 1.45;
-    }
-
-    /* Neutral, trustworthy colour palette (no institutional gold/blue, avoids university mimicry) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f4f7fc; font-family: 'Inter', sans-serif; color: #1a2c3e; line-height: 1.45; }
     :root {
       --primary-dark: #1E3A5F;
       --primary-accent: #2C7A7B;
@@ -29,354 +17,73 @@
       --text-dark: #0f2b3b;
       --text-muted: #5c6f87;
       --white: #ffffff;
-      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
     }
-
-    /* layout */
-    .survey-container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 1.2rem 1.2rem 3rem;
-    }
-
-    /* header - neutral, no university logo, generic wording */
-    .survey-header {
-      text-align: center;
-      margin-bottom: 1.8rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--gray-light);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--primary-accent);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      padding: 0.2rem 0.7rem;
-      border-radius: 20px;
-      margin-bottom: 0.8rem;
-      text-transform: uppercase;
-    }
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      letter-spacing: -0.3px;
-    }
-    .subhead {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-      max-width: 85%;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* disclaimer banner - legal clarity */
-    .legal-note {
-      background: #FEF9E6;
-      border-left: 5px solid #E6B422;
-      padding: 0.9rem 1.2rem;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      color: #7d6e3c;
-      margin-bottom: 1.5rem;
-      text-align: left;
-      line-height: 1.4;
-      box-shadow: var(--shadow-sm);
-    }
-    .legal-note strong {
-      color: #a4712c;
-    }
-
-    /* progress */
-    .progress-track {
-      background: var(--white);
-      border-radius: 40px;
-      padding: 0.3rem;
-      margin-bottom: 1.8rem;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-border);
-    }
-    .progress-steps {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 0.4rem;
-      padding: 0 0.5rem;
-    }
-    .step-label {
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-    .step-label.active {
-      color: var(--primary-accent);
-      font-weight: 700;
-    }
-    .step-label.done {
-      color: var(--primary-dark);
-    }
-    .progress-bar-bg {
-      background: var(--gray-light);
-      border-radius: 20px;
-      height: 6px;
-      width: 100%;
-      overflow: hidden;
-    }
-    .progress-fill {
-      background: var(--primary-accent);
-      width: 0%;
-      height: 100%;
-      border-radius: 20px;
-      transition: width 0.3s ease;
-    }
-
-    /* cards */
-    .card {
-      background: var(--white);
-      border-radius: 24px;
-      padding: 1.8rem 1.8rem 2rem;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--gray-border);
-      margin-bottom: 1.2rem;
-      display: none;
-      animation: fadeSlide 0.25s ease-out;
-    }
-    .card.active {
-      display: block;
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.25rem;
-    }
-    h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 0.25rem;
-    }
-    .section-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      border-left: 3px solid var(--primary-accent);
-      padding-left: 0.8rem;
-    }
-
-    /* form */
-    .field {
-      margin-bottom: 1.5rem;
-    }
-    label {
-      font-weight: 600;
-      font-size: 0.85rem;
-      display: block;
-      margin-bottom: 0.4rem;
-      color: var(--text-dark);
-    }
-    .hint {
-      font-weight: normal;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      display: block;
-      margin-top: 0.2rem;
-    }
-    select, input, textarea {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border-radius: 14px;
-      border: 1.5px solid var(--gray-border);
-      background: var(--white);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      transition: 0.2s;
-    }
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary-accent);
-      box-shadow: 0 0 0 3px rgba(44,122,123,0.15);
-    }
-    .radio-group, .checkbox-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      margin-top: 0.3rem;
-    }
-    .radio-item, .check-item {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      background: #fafdff;
-      border: 1px solid var(--gray-border);
-      border-radius: 14px;
-      padding: 0.6rem 0.9rem;
-      transition: 0.15s;
-      cursor: pointer;
-    }
-    .radio-item:hover, .check-item:hover {
-      background: #f7fbfd;
-      border-color: var(--primary-accent);
-    }
-    .radio-item input, .check-item input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary-accent);
-      margin: 0;
-      flex-shrink: 0;
-    }
-    .radio-item label, .check-item label {
-      flex: 1;
-      margin: 0;
-      font-weight: 500;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: var(--text-dark);
-    }
-    .two-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    @media (max-width: 550px) {
-      .two-columns { grid-template-columns: 1fr; }
-      .card { padding: 1.4rem; }
-    }
-
-    /* scale */
-    .scale-container {
-      margin: 0.5rem 0 0.2rem;
-    }
-    .scale-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-    .scale-btn {
-      flex: 1;
-      background: var(--white);
-      border: 1.5px solid var(--gray-border);
-      border-radius: 40px;
-      padding: 0.5rem 0;
-      font-weight: 600;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.15s;
-      color: var(--text-muted);
-      font-family: inherit;
-      min-width: 42px;
-      text-align: center;
-    }
-    .scale-btn.selected {
-      background: var(--primary-accent);
-      border-color: var(--primary-accent);
-      color: white;
-    }
-    .scale-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 0.5rem;
-      font-size: 0.65rem;
-      color: var(--text-muted);
-    }
-
-    /* navigation */
-    .nav-buttons {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 2rem;
-      gap: 1rem;
-    }
-    .btn {
-      border: none;
-      padding: 0.7rem 1.6rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.85rem;
-    }
-    .btn-primary {
-      background: var(--primary-dark);
-      color: white;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    .btn-primary:hover {
-      background: #0f2f4a;
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      background: transparent;
-      border: 1.5px solid var(--gray-border);
-      color: var(--text-dark);
-    }
-    .btn-secondary:hover {
-      border-color: var(--primary-accent);
-      background: #f8fbfc;
-    }
-    .step-counter {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* thankyou */
-    .thankyou-card {
-      text-align: center;
-      background: white;
-      border-radius: 32px;
-      padding: 2rem;
-      display: none;
-    }
-    .thankyou-card.active {
-      display: block;
-      animation: fadeSlide 0.3s;
-    }
-    .thankyou-icon {
-      font-size: 3rem;
-      margin-bottom: 0.8rem;
-    }
-    hr {
-      margin: 1rem 0;
-      border: 0;
-      height: 1px;
-      background: var(--gray-border);
-    }
-    footer {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.7rem;
-      color: #8a9bb0;
-    }
+    .survey-container { max-width: 780px; margin: 0 auto; padding: 1.2rem 1.2rem 3rem; }
+    .survey-header { text-align: center; margin-bottom: 1.8rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--gray-light); }
+    .badge { display: inline-block; background: var(--accent-soft); color: var(--primary-accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px; padding: 0.2rem 0.7rem; border-radius: 20px; margin-bottom: 0.8rem; text-transform: uppercase; }
+    h1 { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.3px; }
+    .subhead { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; max-width: 85%; margin-left: auto; margin-right: auto; }
+    .legal-note { background: #FEF9E6; border-left: 5px solid #E6B422; padding: 0.9rem 1.2rem; border-radius: 12px; font-size: 0.75rem; color: #7d6e3c; margin-bottom: 1.5rem; text-align: left; line-height: 1.4; box-shadow: var(--shadow-sm); }
+    .legal-note strong { color: #a4712c; }
+    .progress-track { background: var(--white); border-radius: 40px; padding: 0.3rem; margin-bottom: 1.8rem; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-border); }
+    .progress-steps { display: flex; justify-content: space-between; margin-bottom: 0.4rem; padding: 0 0.5rem; }
+    .step-label { font-size: 0.7rem; font-weight: 500; color: var(--text-muted); transition: all 0.2s; }
+    .step-label.active { color: var(--primary-accent); font-weight: 700; }
+    .step-label.done { color: var(--primary-dark); }
+    .progress-bar-bg { background: var(--gray-light); border-radius: 20px; height: 6px; width: 100%; overflow: hidden; }
+    .progress-fill { background: var(--primary-accent); width: 0%; height: 100%; border-radius: 20px; transition: width 0.3s ease; }
+    .card { background: var(--white); border-radius: 24px; padding: 1.8rem 1.8rem 2rem; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-border); margin-bottom: 1.2rem; display: none; animation: fadeSlide 0.25s ease-out; }
+    .card.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .section-icon { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.25rem; }
+    .section-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; border-left: 3px solid var(--primary-accent); padding-left: 0.8rem; }
+    .field { margin-bottom: 1.5rem; }
+    label { font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.4rem; color: var(--text-dark); }
+    .hint { font-weight: normal; font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 0.2rem; }
+    select, input, textarea { width: 100%; padding: 0.75rem 1rem; border-radius: 14px; border: 1.5px solid var(--gray-border); background: var(--white); font-family: 'Inter', sans-serif; font-size: 0.85rem; transition: 0.2s; }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary-accent); box-shadow: 0 0 0 3px rgba(44,122,123,0.15); }
+    .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.3rem; }
+    .radio-item, .check-item { display: flex; align-items: center; gap: 0.7rem; background: #fafdff; border: 1px solid var(--gray-border); border-radius: 14px; padding: 0.6rem 0.9rem; transition: 0.15s; cursor: pointer; }
+    .radio-item:hover, .check-item:hover { background: #f7fbfd; border-color: var(--primary-accent); }
+    .radio-item input, .check-item input { width: 18px; height: 18px; accent-color: var(--primary-accent); margin: 0; flex-shrink: 0; }
+    .radio-item label, .check-item label { flex: 1; margin: 0; font-weight: 500; font-size: 0.85rem; cursor: pointer; color: var(--text-dark); }
+    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 550px) { .two-columns { grid-template-columns: 1fr; } .card { padding: 1.4rem; } }
+    .scale-container { margin: 0.5rem 0 0.2rem; }
+    .scale-buttons { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; }
+    .scale-btn { flex: 1; background: var(--white); border: 1.5px solid var(--gray-border); border-radius: 40px; padding: 0.5rem 0; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; color: var(--text-muted); font-family: inherit; min-width: 42px; text-align: center; }
+    .scale-btn.selected { background: var(--primary-accent); border-color: var(--primary-accent); color: white; }
+    .scale-labels { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.65rem; color: var(--text-muted); }
+    .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; gap: 1rem; }
+    .btn { border: none; padding: 0.7rem 1.6rem; border-radius: 40px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; transition: all 0.2s; font-size: 0.85rem; }
+    .btn-primary { background: var(--primary-dark); color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .btn-primary:hover { background: #0f2f4a; transform: translateY(-1px); }
+    .btn-secondary { background: transparent; border: 1.5px solid var(--gray-border); color: var(--text-dark); }
+    .btn-secondary:hover { border-color: var(--primary-accent); background: #f8fbfc; }
+    .step-counter { font-size: 0.75rem; color: var(--text-muted); }
+    .thankyou-card { text-align: center; background: white; border-radius: 32px; padding: 2rem; display: none; }
+    .thankyou-card.active { display: block; animation: fadeSlide 0.3s; }
+    .thankyou-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+    hr { margin: 1rem 0; border: 0; height: 1px; background: var(--gray-border); }
+    footer { text-align: center; margin-top: 2rem; font-size: 0.7rem; color: #8a9bb0; }
   </style>
 </head>
 <body>
 <div class="survey-container">
-  
-  <!-- header: completely neutral, no UCT branding / no "approved by" wording -->
+
   <div class="survey-header">
     <div class="badge">🏠 STUDENT HOUSING RESEARCH</div>
     <h1>Student Water Access Survey</h1>
     <div class="subhead">Understanding water quality & access in student residences & private accommodation</div>
   </div>
 
-  <!-- LEGAL DISCLAIMER: explicit clarification -->
   <div class="legal-note">
     <strong>📌 Independent student research initiative</strong><br>
     This survey is conducted by student researchers and is not affiliated with, endorsed by, or acting on behalf of any university management or institution. Data collected will be used for academic insight and improvement proposals. No institutional branding implies official approval.
   </div>
 
-  <!-- progress bar -->
   <div class="progress-track">
     <div class="progress-steps">
       <span class="step-label" data-step="0">🏠 Residence</span>
@@ -387,12 +94,12 @@
     <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
   </div>
 
-  <!-- ======================== SECTION 0: PROFILE (neutral, includes private + other residences) ================= -->
+  <!-- SECTION 0: PROFILE -->
   <div class="card active" id="step0">
     <div class="section-icon">📍</div>
     <h2>Your accommodation profile</h2>
     <div class="section-desc">We want to capture diverse living situations — from on-campus residences to private rentals and commuting.</div>
-    
+
     <div class="two-columns">
       <div class="field">
         <label>Faculty / field of study</label>
@@ -425,7 +132,9 @@
     </div>
 
     <div class="field" id="specificResidenceField" style="display: none;">
-      <label>Which university residence or private residence complex do you stay in? <span class="hint">If applicable — e.g., residence name, private hall, apartment block name</span></label>
+      <label>Which university residence or private residence complex do you stay in?
+        <span class="hint">If applicable — e.g., residence name, private hall, apartment block name</span>
+      </label>
       <input type="text" id="residenceName" placeholder="e.g., Liberty Residence, The Fields, Campus Village, or specific residence name">
     </div>
 
@@ -435,12 +144,13 @@
     </div>
   </div>
 
-  <!-- ======================= SECTION 1: WATER ACCESS (generic) ================= -->
+  <!-- SECTION 1: WATER ACCESS -->
+  <!-- FIX: changed </h2> → </div> on section-desc closing tag -->
   <div class="card" id="step1">
     <div class="section-icon">🚰</div>
     <h2>Water access in your home</h2>
-    <div class="section-desc">This section focuses on your day-to-day experience with drinking water where you live.</h2>
-    
+    <div class="section-desc">This section focuses on your day-to-day experience with drinking water where you live.</div>
+
     <div class="field">
       <label>Do you drink tap water in your residence / accommodation? <span class="hint">*</span></label>
       <div class="radio-group" id="tapGroup">
@@ -500,7 +210,7 @@
     </div>
   </div>
 
-  <!-- ======================= SECTION 2: HEALTH & HABITS ================= -->
+  <!-- SECTION 2: HEALTH & HABITS -->
   <div class="card" id="step2">
     <div class="section-icon">🩺</div>
     <h2>Health & daily habits</h2>
@@ -520,15 +230,14 @@
     <div class="field">
       <label>How concerned are you about the quality of water in your accommodation?</label>
       <div class="scale-container" data-scale="concern">
-        <div class="scale-buttons" id="concernScale">
-          <!-- 1-10 -->
-        </div>
+        <div class="scale-buttons" id="concernScale"></div>
         <div class="scale-labels"><span>Not concerned</span><span>Very concerned</span></div>
       </div>
     </div>
 
     <div class="two-columns">
-      <div class="field"><label>Daily water intake (litres)</label>
+      <div class="field">
+        <label>Daily water intake (litres)</label>
         <div class="radio-group" id="litresGroup">
           <div class="radio-item"><input type="radio" name="litres" value="Less than 1L"><label>Less than 1L</label></div>
           <div class="radio-item"><input type="radio" name="litres" value="1 – 2L"><label>1 – 2L</label></div>
@@ -536,7 +245,8 @@
           <div class="radio-item"><input type="radio" name="litres" value="More than 3L"><label>More than 3L</label></div>
         </div>
       </div>
-      <div class="field"><label>Carry reusable water bottle?</label>
+      <div class="field">
+        <label>Carry reusable water bottle?</label>
         <div class="radio-group" id="bottleGroup">
           <div class="radio-item"><input type="radio" name="bottle" value="Yes, always"><label>Yes, always</label></div>
           <div class="radio-item"><input type="radio" name="bottle" value="Sometimes"><label>Sometimes</label></div>
@@ -560,7 +270,7 @@
     </div>
   </div>
 
-  <!-- ======================= SECTION 3: SOLUTIONS & WILLINGNESS ================= -->
+  <!-- SECTION 3: SOLUTIONS -->
   <div class="card" id="step3">
     <div class="section-icon">💡</div>
     <h2>Solutions & preferences</h2>
@@ -630,20 +340,19 @@
 </div>
 
 <script>
-  // ==================== STATE ==================
   let currentStep = 0;
   const totalSteps = 4;
   const scaleValues = { concern: null };
 
-  // Build scale buttons 1-10
+  // Build 1-10 scale buttons
   function buildScale(parentId, scaleKey) {
     const container = document.getElementById(parentId);
-    if(!container) return;
-    for(let i=1; i<=10; i++) {
+    if (!container) return;
+    for (let i = 1; i <= 10; i++) {
       const btn = document.createElement('button');
       btn.className = 'scale-btn';
       btn.textContent = i;
-      btn.onclick = (e) => {
+      btn.onclick = () => {
         document.querySelectorAll(`#${parentId} .scale-btn`).forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         scaleValues[scaleKey] = i;
@@ -653,94 +362,91 @@
   }
   buildScale('concernScale', 'concern');
 
-  // dynamic residence field when 'university residence' selected
+  // Show/hide specific residence field
   const housingRadios = document.querySelectorAll('input[name="housingType"]');
   const residenceFieldDiv = document.getElementById('specificResidenceField');
   function toggleResidenceField() {
     let selectedVal = null;
-    for(let r of housingRadios) if(r.checked) { selectedVal = r.value; break; }
-    if(selectedVal && selectedVal === 'University residence (on-campus)') {
-      residenceFieldDiv.style.display = 'block';
-    } else {
-      residenceFieldDiv.style.display = 'none';
-    }
+    for (let r of housingRadios) if (r.checked) { selectedVal = r.value; break; }
+    residenceFieldDiv.style.display =
+      (selectedVal === 'University residence (on-campus)') ? 'block' : 'none';
   }
   housingRadios.forEach(r => r.addEventListener('change', toggleResidenceField));
   toggleResidenceField();
 
-  // navigation + update progress
+  // Navigation
   function showStep(step) {
     document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
     document.getElementById(`step${step}`).classList.add('active');
     currentStep = step;
-    const progressPercent = (step / totalSteps) * 100;
-    document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    document.getElementById('progressFill').style.width = `${(step / totalSteps) * 100}%`;
     document.querySelectorAll('.step-label').forEach((label, idx) => {
       label.classList.remove('active', 'done');
-      if(idx === step) label.classList.add('active');
-      else if(idx < step) label.classList.add('done');
+      if (idx === step) label.classList.add('active');
+      else if (idx < step) label.classList.add('done');
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // button handlers
   document.getElementById('nextStep0').onclick = () => showStep(1);
   document.getElementById('backStep1').onclick = () => showStep(0);
   document.getElementById('nextStep1').onclick = () => showStep(2);
   document.getElementById('backStep2').onclick = () => showStep(1);
   document.getElementById('nextStep2').onclick = () => showStep(3);
   document.getElementById('backStep3').onclick = () => showStep(2);
-  
-  // Helper to get selected radio value from group by name
+
+  // Helpers
   function getRadioValue(name) {
     const sel = document.querySelector(`input[name="${name}"]:checked`);
     return sel ? sel.value : '';
   }
   function getCheckedMulti(containerId) {
-    let checks = [];
-    document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`).forEach(cb => checks.push(cb.value));
+    const checks = [];
+    document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)
+      .forEach(cb => checks.push(cb.value));
     return checks.join(', ');
   }
 
-  // submit to google sheets (placeholder) and show thank you
-  document.getElementById('submitSurveyBtn').onclick = function() {
-    // collect all data
+  // Submit — keys now match the Apps Script appendRow exactly
+  document.getElementById('submitSurveyBtn').onclick = function () {
     const payload = {
-      timestamp: new Date().toISOString(),
-      faculty: document.getElementById('faculty').value,
-      year: document.getElementById('year').value,
-      housingType: getRadioValue('housingType'),
-      otherHousing: document.getElementById('otherHousing').value,
-      specificResidence: document.getElementById('residenceName').value,
-      tapDrink: getRadioValue('tapDrink'),
-      avoidReasons: getCheckedMulti('avoidReasons'),
-      alternatives: getCheckedMulti('alternatives'),
-      monthlySpend: getRadioValue('spend'),
-      accessEasy: getRadioValue('accessEasy'),
-      healthSymptoms: getCheckedMulti('healthSymptoms'),
-      concernLevel: scaleValues.concern || '',
-      dailyLitres: getRadioValue('litres'),
-      carriesBottle: getRadioValue('bottle'),
-      studyImpact: getRadioValue('studyImpact'),
-      wouldUseStation: getRadioValue('station'),
-      priceWilling: getRadioValue('price'),
+      timestamp:          new Date().toISOString(),
+      faculty:            document.getElementById('faculty').value,
+      year:               document.getElementById('year').value,
+      housingType:        getRadioValue('housingType'),
+      otherHousing:       document.getElementById('otherHousing').value,
+      specificResidence:  document.getElementById('residenceName').value,
+      tapDrink:           getRadioValue('tapDrink'),
+      avoidReasons:       getCheckedMulti('avoidReasons'),
+      alternatives:       getCheckedMulti('alternatives'),
+      monthlySpend:       getRadioValue('spend'),
+      accessEasy:         getRadioValue('accessEasy'),
+      healthSymptoms:     getCheckedMulti('healthSymptoms'),
+      concernLevel:       scaleValues.concern || '',
+      dailyLitres:        getRadioValue('litres'),
+      carriesBottle:      getRadioValue('bottle'),
+      studyImpact:        getRadioValue('studyImpact'),
+      wouldUseStation:    getRadioValue('station'),
+      priceWilling:       getRadioValue('price'),
       preferredLocations: getCheckedMulti('locations'),
-      trustFactors: getCheckedMulti('trustFactors'),
-      comments: document.getElementById('comments').value
+      trustFactors:       getCheckedMulti('trustFactors'),
+      comments:           document.getElementById('comments').value
     };
-    // log to console for demo (replace with your web app url)
+
     console.log('Survey Data:', payload);
-    // dummy post (replace with actual google apps script URL)
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZsNC2EapMtxdtGT-NvlNR2UWRZ73LIxWD2-PXAWJl_dD3tcfpcP1olXx4g09kXyDs/exec";
-    fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:JSON.stringify(payload)});
-    
-    // show thankyou, hide active card
+
+    // ← Replace this URL with your deployed Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYkEnM1R4BmvFfKYVc4rETEeM001PfZcorgn2RPz8htjKdpiHrbDRaLl09yxqO2gNq/exec";
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+
+    // Show thank-you screen
     document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
     document.getElementById('thankyouCard').classList.add('active');
     document.getElementById('progressFill').style.width = '100%';
     document.querySelectorAll('.step-label').forEach(l => l.classList.add('done'));
     window.scrollTo({ top: 0 });
   };
+
   showStep(0);
 </script>
 </body>
